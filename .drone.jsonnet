@@ -4,16 +4,13 @@ local version = '1.7.6';
 local metabase = '0.46.2';
 local nginx = '1.30.7';
 local debian = 'bookworm-slim';
-local platforms = {
-  bookworm: '26.03',
-  buster: '25.02',
-};
+local platform = '26.12.01';
 local selenium = '4.35.0-20250828';
 local store_publisher = 'stable-346';
 local python = '3.12-slim-bookworm';
 local go = '1.25';
-local distro_default = 'bookworm';
-local distros = ['bookworm', 'buster'];
+local distro_default = 'trixie';
+local distros = ['trixie', 'bookworm'];
 
 
 local build(arch, test_ui, java_arch) = [{
@@ -203,7 +200,7 @@ local build(arch, test_ui, java_arch) = [{
   services: [
     {
       name: name + '.' + distro + '.com',
-      image: 'syncloud/platform-' + distro + '-' + arch + ':' + platforms[distro],
+      image: 'syncloud/platform-' + distro + ':' + platform,
       privileged: true,
       volumes: [
         {
